@@ -183,7 +183,7 @@ while ($Scene -ne "Exit") {
         }
 
         "pop" {
-            Write-Dialogue -Speaker "Ears" -Text "Chat is foot steps comming, BRACE FOR IMPACT!!!!!" -Color Blue
+            Write-Dialogue -Speaker "Ears" -Text "Chat are these foot steps, BRACE FOR IMPACT!!!!!" -Color Blue
             Write-Dialogue -Speaker "Brains" -Text "Just then $($State.PlayerName) learned true fear" -Color Green
             $null = Read-Host "`nPress Enter to continue"
             $Scene = "bro"
@@ -197,12 +197,12 @@ while ($Scene -ne "Exit") {
             )
             if ($choice -eq 1) {
                 Write-Dialogue -Speaker "Brother" -Text "Is that the hackclub hackathon cool let me give you a hand (with the power of your bond you knocked another 40% of the project  damnn)" -Color Green
-                $State.Project += 
+                $State.Project += 40
                 $null = Read-Host "`nPress Enter to continue"
                 $Scene = "hand"
             }
             elseif ($choice -eq 2) {
-                Write-Dialogue -Speaker "Mom" -Text "KIDS YOUR AWAKE(you were brutally scolded and forced to sleep ouch gg)" -Color Blue
+                Write-Dialogue -Speaker "Mom" -Text "KIDS YOUR AWAKE(you were brutally scolded and forced to sleep ouch gg(try not being a very not fun guy next time...))" -Color Blue
                 $null = Read-Host "`nPress Enter to Exit"
                 $Scene = "Exit"
             }
@@ -210,8 +210,17 @@ while ($Scene -ne "Exit") {
 
         "hand" {
             Write-Dialogue -Speaker "Brain" -Text " Project: $($State.Project)%" -Color Green
-            $null = Read-Host "`nPress Enter to end program"
-            $Scene = "Exit"
+            $null = Read-Host "`nPress Enter to continue"
+            if ($State.Project -gt 40) {
+                Write-Dialogue -Speaker "Brain" -Text "IT IS Done lets ship ittt!!" -Color Blue
+                $null = Read-Host "`nPress Enter to Exit"
+                $Scene = "Exit"
+            }
+            else{
+                Write-Dialogue -Speaker "Brain" -Text "AHhh almost almost lets think of this night as a lesson to be a better husser" -Color Blue
+                $null = Read-Host "`nPress Enter to end program"
+                $Scene = "Exit"
+            }
         }
 
         default {
